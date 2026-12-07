@@ -7,10 +7,10 @@ and must pass a deterministic grounding check.
 ```
 POST api/ask {question}
   └─ _heavy(gather)                                  (thread pool, heavy semaphore, malloc_trim)
-       ├─ find_articles   place names → title_entry; full-text search; ≤ 3 articles
+       ├─ find_articles   named airport → its article; place names → title_entry; full-text; ≤ 3
        ├─ article_html + passages()  per article → ~110-word passages with section + anchor
        ├─ dedupe (first 160 chars)
-       ├─ score_passages  BM25 + section-intent boost + place boost
+       ├─ score_passages  BM25 + section-intent boost + place boost + airport boost/penalty
        └─ select          ≤ 6 passages, ≤ PASSAGE_TOKENS (900)
   └─ store {question, passages} under a uuid in `asks` (≤ 100)
   └─ return {id, articles, passages, model}
@@ -20,7 +20,7 @@ POST api/answer {id}
   └─ check_answer() → ok (cached)  |  rejected  |  timeout  |  offline
 ```
 
-## 0. Text helpers (ask.py:18-85)
+## 0. Text helpers (ask.py:18-88)
 
 - `STOP` (18-28): English stopwords plus travel-question filler (`best good recommend way thing
   around also really much many visit visiting`...).
@@ -30,20 +30,30 @@ POST api/answer {id}
   `es`, or `s` (not `ss`). Crude on purpose (`dishes`→`dish`, `cities`→`city`, `glasses` kept).
 - `keywords(q)`: stemmed words not in `STOP`, length > 1.
 
-## 1. Find articles: `find_articles(lib, question, limit=3)` (108-137)
+## 1. Find articles: `find_articles(lib, question, limit=3)` (160-195)
 
 Returns `[(zim_id, path, title, is_place)]`, max `MAX_ARTICLES = 3`, deduped by `(zim, path)`.
 
-1. **Named places** — `place_candidates(question)` (88-100): all word n-grams for n = 4, 3, 2, 1
+0. **Named airport** — `airport_names(question)` (111-121): `AIRPORT_RE` finds up to three
+   capitalised words before "airport" / "international airport" (case-insensitive), dropping
+   leading stopwords ("How do I get from Kansai airport" → `Kansai`; "Narita International
+   Airport" → `Narita International`; "the airport" → nothing). `find_airport(lib, name)`
+   (124-131) tries `"<name> Airport"`, `"<name> International Airport"`, `"Airport <name>"` and
+   `<name>` through `title_entry`, and takes the first hit whose title contains "airport"
+   (`Schiphol` → *Schiphol Airport*; plain *Kansai*, a region, doesn't count). Found → added first,
+   as a place, and the title lookup below may then add up to 2 more (3 in all), so the airport
+   doesn't take the slot of the city it serves (*Kansai International Airport*, *Kansai*, *Osaka*).
+1. **Named places** — `place_candidates(question)` (91-103): all word n-grams for n = 4, 3, 2, 1
    (longest first) whose first **and** last words start with a capital letter. Single words are
    dropped if they're stopwords (`Is`, `I`, ...). Order-preserving dedupe. E.g.
    `"Is the tap water safe in Mexico City?"` → `["Mexico City", "Mexico", "City"]`; a lowercase
    question gives `[]`. Each candidate goes through `lib.title_entry()` (exact title, first letter
-   upper, Title Case); hits are added as places. Stops after **2** articles have been picked.
+   upper, Title Case); hits are added as places. Stops after **2** articles have been picked (3 if
+   step 0 found an airport).
 2. **Full-text search** — query = the question's non-stopword words joined with spaces (or the
    whole question if none); `lib.search(query, limit=10)`; exceptions swallowed (`[]`).
 3. **Lowercase places** — any hit whose title (parenthetical removed, lower-cased) appears as a
-   whole word sequence in the lower-cased question (`_title_in_question`, 103-105) and whose path
+   whole word sequence in the lower-cased question (`_title_in_question`, 155-157) and whose path
    has no `/` (not a district subpage) is added as a place. This catches
    `"what to eat in lisbon"`.
 4. Remaining hits are added in full-text order as non-places until 3 articles.
@@ -73,7 +83,7 @@ In `gather` each passage becomes a candidate dict
 160 chars were already seen (across all articles) are dropped: region articles repeat each
 other's itineraries.
 
-## 3. Rank: `score_passages(cands, question, k1=1.4, b=0.75, places=())` (150-191)
+## 3. Rank: `score_passages(cands, question, k1=1.4, b=0.75, places=())` (208-258)
 
 `places` = titles of the articles picked as places. Per candidate:
 
@@ -87,24 +97,34 @@ other's itineraries.
    candidates, `df` only for query terms):
    `idf = ln(1 + (n - df + 0.5) / (df + 0.5))`,
    `s += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * len / avg))`.
-3. **Section intent** — `intents(question)` (76-85) maps question words (raw or stemmed) to
-   Wikivoyage's standard sections via `INTENTS` (31-49):
+3. **Section intent** — `intents(question)` (76-88) maps question words (raw or stemmed) to
+   Wikivoyage's standard sections via `INTENTS` (31-49) ("do" right before i/you/we/they/people
+   is the helper verb, not the Do section: "How do I get ...", "Do people tip ..."):
    `eat, drink, sleep, get in, get around, see, do, buy, stay safe, stay healthy, connect, talk,
    respect, understand`. Plus a regex: `get to|from|into` or `from the airport` → `get in`.
-   If any intent was found: matching section → `s += 2.5`, otherwise `s *= 0.6`.
-   `section_matches(head, wanted)` (140-147): the lower-cased label starts with the section name,
+   If any intent was found: matching section → `s += 2.5`, otherwise `s *= 0.6`. A passage in the
+   named airport's own article whose section starts with "Ground transportation" counts as
+   matching `get in` / `get around` (that's where airport articles put the way into town; it
+   doesn't count without a named airport, or "metro ticket in Paris" pulls up Orly's €14 ticket).
+   `section_matches(head, wanted)` (198-205): the lower-cased label starts with the section name,
    or contains `"› <section>"`, or (for `get in` / `get around`) starts with / contains
    `"› <prefix>"` for the `SECTION_PREFIX` lists (`by plane`, `by train`, `arriv`, `by metro`,
    `by taxi`, `by foot`, ...).
 4. **Place boost**: `s *= 1.6` for passages from place articles (applied after the intent bonus,
    so it multiplies that too).
 5. **Short passage penalty**: fewer than 15 words → `s *= 0.7`.
+6. **Named airport**: when `airport_names()` found one, passages from a place article whose title
+   contains "airport" (the airport's own) get `s *= 1.8`, and passages about another airport get
+   `s *= 0.4`. `other_airport(c, named)` (134-152): the last part of the section heading contains
+   "airport" ("Get in › Itami Airport"), or the first 200 chars have an IATA listing
+   (`London Luton Airport (LTN IATA`), and that name shares no word with the named airport
+   (ignoring "airport", "international" and the city words london/tokyo/osaka/paris).
 
 Sorted by score descending. Example intents: "What should I eat in Lisbon?" → `["eat"]`;
 "How do I get from the airport to the centre in Osaka?" → `["get in", "get around"]` (airport →
 get in, centre → get around).
 
-## 4. Select within budget: `gather(lib, question, budget_tokens=900, max_passages=6)` (198-226)
+## 4. Select within budget: `gather(lib, question, budget_tokens=900, max_passages=6)` (265-293)
 
 Walk the scored list:
 - stop at the first score ≤ 0 or once 6 passages are taken;
@@ -128,10 +148,10 @@ Walk the scored list:
 
 ## 6. The model's half
 
-### Prompt (`ask.prompt`, 254-261)
+### Prompt (`ask.prompt`, 321-328)
 
 ```
-system: SYSTEM (237-243): travel guide assistant on an offline router; answer using ONLY the
+system: SYSTEM (304-310): travel guide assistant on an offline router; answer using ONLY the
         numbered passages; practical and brief, 2–5 sentences; keep names, prices and times
         exactly; if not covered, say the guide doesn't cover it; reply in JSON: "answer" (no
         passage numbers), "sources" (numbers used).
@@ -147,7 +167,7 @@ user:   Passages:
 `(Title — Section)`: the section part is omitted for intro passages. Typical prompt ≈ 850
 tokens.
 
-### Schema (`ask.schema(n)`, 246-251) — enforced by llama.cpp's grammar
+### Schema (`ask.schema(n)`, 313-318) — enforced by llama.cpp's grammar
 
 ```json
 {"type": "object",
@@ -171,7 +191,7 @@ a repeated prefix — the system prompt), `response_format: {"type": "json_schem
 than `LLM_WAIT` (3 s) → `busy` (the page says so and keeps the passages). The standalone
 llama.cpp runs with `-np 2` (2 parallel slots); on the box the model is shared with other apps.
 
-### `check_answer(answer, sources, picked)` (265-283) — the grounding guard
+### `check_answer(answer, sources, picked)` (348-361) — the grounding guard
 
 1. Strip citation markers like `[1]` / `[1, 2]` from the answer; `< 15` chars → `ValueError("empty")`.
 2. **Numbers**: source text = all passages' text + title + section. With commas removed (so
@@ -192,7 +212,8 @@ words come from the question, so it used to be rejected as "not grounded". An ho
 also passes the check is shown like any other.
 
 What it can't catch: an answer built from words that are in the passages but combined wrongly,
-e.g. describing Itami's monorail for a Kansai question (see gotchas).
+e.g. describing Itami's monorail for a Kansai question. Ranking keeps such passages out instead
+(step 3.6).
 
 ### Outcome handling (`app.py:187-219`)
 
@@ -227,7 +248,9 @@ e.g. describing Itami's monorail for a Kansai question (see gotchas).
 `test_passages`, `test_intents_and_places`, `test_ask_finds_the_right_passages` (Lisbon → Eat,
 lowercase lisbon → Eat, Osaka airport → Get in, budget respected, nonsense → no passages),
 `test_place_names_still_count_outside_their_own_article` (Kansai vs Itami unit test on
-`score_passages`), `test_answer_from_model` (citations stripped, out-of-range source dropped,
+`score_passages`), `test_airport_names_and_the_do_intent`, `test_a_named_airport_gets_its_own_article_first`
+(fake library), `test_the_named_airports_ground_transport_wins` (airport article vs Itami/Luton;
+Paris vs Orly), `test_answer_from_model` (citations stripped, out-of-range source dropped,
 request body has `cache_prompt` and `json_schema`, answers cached), `test_answer_guards`
 (invented number, ungrounded answer, connect error → offline, read timeout → timeout, unknown id
 → 404, stats reasons), `test_honest_not_covered` (not_covered status, cached, model text not
@@ -258,3 +281,18 @@ passage about another place/airport/route as the answer" in the system prompt (3
 wrong) and the question before and after the passages (fixed Heathrow, but pulled the €14
 Airports Ticket into the Paris metro answer and the ferry shuttle into Changi: 30 right + 3 honest,
 12 wrong).
+
+**Airport retrieval (guide 0.1.3, 2026-12-07).** The fix was in retrieval (step 0, the Ground
+transportation match and step 3.6). Passages regathered with `--gather`. Kansai, Schiphol and
+Narita are now `covered` (their airport articles answer them) with markers from the new passages;
+"umeda" left Kansai's wrong list (Kansai's limousine bus goes to Umeda) and Heathrow's right list
+gained the coach, the Underground and black cabs (its passages are now the airport's own, not the
+London article's trains). Gemma 4 E2B, 3 samples:
+
+| | tuned set (45) | check set (21) |
+|---|---|---|
+| after airport retrieval | right 44, honest 1, wrong 0 | right 19, wrong 1, dropped 1 |
+
+The check set's misses are both the Blue Lagoon fee (not covered; one honest-but-unrecognised
+answer, one rejected), whose passages didn't change: sampling noise. A first run also had one
+wrong Paris answer (the €14 Airports Ticket, unchanged passages); the rerun had none.

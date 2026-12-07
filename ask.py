@@ -75,7 +75,10 @@ def keywords(question):
 
 def intents(question):
     found = []
-    for w in words(question.lower()):
+    ws = words(question.lower())
+    for i, w in enumerate(ws):
+        if w == "do" and i + 1 < len(ws) and ws[i + 1] in {"i", "you", "we", "they", "people"}:
+            continue                # "how do I get ...": a helper verb, not "things to do"
         s = INTENT_WORDS.get(w) or INTENT_WORDS.get(stem(w))
         if s and s not in found:
             found.append(s)
@@ -100,6 +103,55 @@ def place_candidates(question):
     return list(dict.fromkeys(out))
 
 
+# "Kansai airport", "Narita International Airport", "from Heathrow airport": the name before it
+AIRPORT_RE = re.compile(r"((?:[A-Z][\w'’-]*\s+){0,2}[A-Z][\w'’-]*)\s+(?i:international\s+)?(?i:airport)\b")
+IATA_RE = re.compile(r"\b([A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*){0,4})\s*\([A-Z]{3}\s+IATA")
+
+
+def airport_names(question):
+    """Airport names in the question, as written: "How do I get from Kansai airport ..." -> ["Kansai"].
+    Leading capitalised filler ("How", "I") is dropped word by word."""
+    out = []
+    for m in AIRPORT_RE.finditer(question):
+        ws = m.group(1).split()
+        while ws and (ws[0].lower() in STOP or ws[0].lower() in {"how", "what"}):
+            ws = ws[1:]
+        if ws and ws[0][:1].isupper():
+            out.append(" ".join(ws))
+    return out
+
+
+def find_airport(lib, name):
+    """The airport's own article for a name from the question, or None: "Kansai" -> *Kansai
+    International Airport*. A plain title hit counts only if it is an airport article."""
+    for t in (f"{name} Airport", f"{name} International Airport", f"Airport {name}", name):
+        hit = lib.title_entry(t)
+        if hit and "airport" in hit[1].title.lower():
+            return hit
+    return None
+
+
+def other_airport(c, named):
+    """True if the passage is about an airport other than the one(s) the question names: its
+    section heading is an airport ("Get in › Itami Airport") or it is an airport listing
+    ("London Luton Airport (LTN IATA)") whose name shares no word with the named airports."""
+    if not named:
+        return False
+    want = {stem(w) for n in named for w in words(n)} - {"airport", "international"}
+    about = []
+    head = (c["section"] or "").split("›")[-1]
+    if "airport" in head.lower():
+        about.append(head)
+    m = IATA_RE.search(c["text"][:200])
+    if m:
+        about.append(m.group(1))
+    for name in about:
+        mine = {stem(w) for w in words(name)} - {"airport", "international", "london", "tokyo", "osaka", "paris"}
+        if mine and not mine & want:
+            return True
+    return False
+
+
 def _title_in_question(title, question):
     t = re.sub(r"\s*\(.*?\)\s*", " ", title).strip().lower()
     return bool(t) and re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", question.lower()) is not None
@@ -117,12 +169,18 @@ def find_articles(lib, question, limit=MAX_ARTICLES):
             seen.add(key)
             picked.append((zim_id, path, title, place))
 
+    named = airport_names(question)
+    for name in named:              # the airport the question is about, before its city or region
+        hit = find_airport(lib, name)
+        if hit:
+            add(hit[0].id, hit[1].path, hit[1].title, True)
+    places = 2 + bool(picked)       # an airport doesn't take the slot of the city it serves
     for cand in place_candidates(question):
         hit = lib.title_entry(cand)
         if hit:
             z, e = hit
             add(z.id, e.path, e.title, True)
-        if len(picked) >= 2:
+        if len(picked) >= places:
             break
     query = " ".join(w for w in words(question) if w.lower() not in STOP) or question
     try:
@@ -161,6 +219,8 @@ def score_passages(cands, question, k1=1.4, b=0.75, places=()):
         return {stem(w) for w in words(re.sub(r"[(].*?[)]", "", title))}
     own = {t: title_words(t) for t in places}
     wanted = intents(question)
+    named = airport_names(question)
+    airports = {t for t in places if "airport" in t.lower()}
     docs = [Counter(stem(w) for w in words(c["text"])) for c in cands]
     lens = [sum(d.values()) for d in docs]
     avg = sum(lens) / len(lens) or 1
@@ -177,15 +237,22 @@ def score_passages(cands, question, k1=1.4, b=0.75, places=()):
                 continue
             idf = math.log(1 + (n - df[t] + 0.5) / (df[t] + 0.5))
             s += idf * d[t] * (k1 + 1) / (d[t] + k1 * (1 - b + b * ln / avg))
+        mine = named and c["title"] in airports
         if wanted:
-            if section_matches(c["section"], wanted):
+            if section_matches(c["section"], wanted) or (
+                    mine and {"get in", "get around"} & set(wanted)
+                    and (c["section"] or "").lower().startswith("ground transport")):
                 s += 2.5
             else:
                 s *= 0.6
         if c["place"]:
             s *= 1.6
+        if mine:                    # the airport the question names: its own article knows best
+            s *= 1.8
         if ln < 15:
             s *= 0.7
+        if other_airport(c, named):  # "Kansai airport": not Itami's monorail, not Luton's trains
+            s *= 0.4
         scored.append((s, c))
     scored.sort(key=lambda x: -x[0])
     return scored

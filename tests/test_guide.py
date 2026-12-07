@@ -275,6 +275,73 @@ def test_place_names_still_count_outside_their_own_article():
     assert scored[0][1]["section"] == "Get in › Kansai International Airport", [(round(s, 2), c["section"]) for s, c in scored]
 
 
+def test_airport_names_and_the_do_intent():
+    assert asking.airport_names("How do I get from Kansai airport to Osaka city centre?") == ["Kansai"]
+    assert asking.airport_names("How do I get from Narita International Airport to Tokyo?") == ["Narita International"]
+    assert asking.airport_names("Which bus goes from Lisbon airport to Cascais?") == ["Lisbon"]
+    assert asking.airport_names("how do i get from the airport to lisbon") == []
+    # "How do I ..." is a helper verb, "what to do" is the Do section
+    assert "do" not in asking.intents("How do I get from Kansai airport to Osaka city centre?")
+    assert "do" not in asking.intents("Do people tip in Japan?")
+    assert "do" in asking.intents("What is there to do in Kyoto?")
+
+
+class FakeLib:
+    """title_entry/search over a few titles, for find_articles."""
+    class E:
+        def __init__(self, title):
+            self.title, self.path, self.id = title, title.replace(" ", "_"), "z"
+
+    def __init__(self, titles, hits=()):
+        self.titles, self.hits = {t.lower(): t for t in titles}, list(hits)
+
+    def title_entry(self, t):
+        hit = self.titles.get(t.lower())
+        return (self.E(hit), self.E(hit)) if hit else None
+
+    def search(self, q, limit=10):
+        return [{"zim": "z", "path": t.replace(" ", "_"), "title": t} for t in self.hits][:limit]
+
+
+def test_a_named_airport_gets_its_own_article_first():
+    lib = FakeLib(["Kansai", "Osaka", "Kansai International Airport", "Lisbon", "Lisbon Airport"])
+    arts = asking.find_articles(lib, "How do I get from Kansai airport to Osaka city centre?")
+    assert [a[2] for a in arts] == ["Kansai International Airport", "Kansai", "Osaka"], arts
+    arts = asking.find_articles(lib, "Which bus goes from Lisbon airport to Cascais?")
+    assert [a[2] for a in arts][:2] == ["Lisbon Airport", "Lisbon"], arts
+    # a plain title only counts as the airport if it is an airport article
+    assert asking.find_airport(FakeLib(["Kansai"]), "Kansai") is None
+
+
+def test_the_named_airports_ground_transport_wins():
+    """Airport articles keep the way into town under "Ground transportation". When the question
+    names the airport, that's the passage to show, not another airport's (Itami, Luton)."""
+    def cand(title, section, text):
+        return {"zim": "z", "path": title, "title": title, "section": section, "anchor": None,
+                "text": text, "place": True}
+    cands = [
+        cand("Osaka", "Get in › Itami Airport", "Itami Airport is the city's older airport. From the airport, "
+             "the monorail and airport buses run towards the city; a taxi to the city center is quicker."),
+        cand("Osaka", "Get in › By plane", "London Luton Airport (LTN IATA) has buses to the city centre."),
+        cand("Kansai International Airport", "Ground transportation › By train", "The Haruka express and the "
+             "Nankai rapi:t train run from the terminal to Osaka in about 40 minutes."),
+        cand("Kansai International Airport", "Wait › Lounges", "Lounges are airside; the airport has several."),
+    ]
+    q = "How do I get from Kansai airport to Osaka city centre?"
+    scored = asking.score_passages(cands, q, places=["Kansai International Airport", "Kansai", "Osaka"])
+    order = [c["section"] for _s, c in scored]
+    assert order[0] == "Ground transportation › By train", [(round(s, 2), c["section"]) for s, c in scored]
+    assert order.index("Get in › Itami Airport") > order.index("Ground transportation › By train")
+    assert asking.other_airport(cands[0], ["Kansai"]) and asking.other_airport(cands[1], ["Kansai"])
+    assert not asking.other_airport(cands[2], ["Kansai"]) and not asking.other_airport(cands[0], [])
+    # no airport named: an airport article's Ground transportation gets no "get around" bonus
+    paris = [cand("Paris", "Get around › Fares", "A single metro ticket costs €2.15 in Paris."),
+             cand("Paris Orly Airport", "Ground transportation › By train", "The Airports Ticket costs €14 "
+                  "for the metro from Orly to Paris.")]
+    scored = asking.score_passages(paris, "How much does a metro ticket cost in Paris?", places=["Paris", "Paris Orly Airport"])
+    assert scored[0][1]["title"] == "Paris", [(round(s, 2), c["title"]) for s, c in scored]
+
+
 def test_answer_from_model():
     d = ask("What should I eat in Lisbon?")
     llm.reply = {"answer": "Try pastel de nata, the custard tart, and grilled sardines; bacalhau "

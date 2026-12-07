@@ -41,6 +41,9 @@ function in definition order and prints `ok  <name>`, then `all passed in N s`. 
 | `test_intents_and_places` | `intents()` and `place_candidates()` examples |
 | `test_ask_finds_the_right_passages` | top passage Lisbon/Eat (also lowercase), Osaka/Get in; budget ≤ `PASSAGE_TOKENS`; nonsense → no passages, `id` null |
 | `test_place_names_still_count_outside_their_own_article` | `score_passages` unit test: Kansai section beats Itami section |
+| `test_airport_names_and_the_do_intent` | `airport_names()` examples; "How do I" / "Do people" aren't the Do intent, "to do in" is |
+| `test_a_named_airport_gets_its_own_article_first` | `find_articles` with a fake library: *Kansai International Airport* first, then Kansai and Osaka; Lisbon Airport then Lisbon; a non-airport title isn't an airport |
+| `test_the_named_airports_ground_transport_wins` | `score_passages`: the airport's Ground transportation beats Itami and a Luton listing; `other_airport()`; Paris metro question doesn't pull Orly's Ground transportation up |
 | `test_answer_from_model` | `[1]` stripped, out-of-range source 9 dropped; request has `cache_prompt` + `json_schema`; prompt includes passages and question; second call served from cache |
 | `test_answer_guards` | invented number → rejected; ungrounded → rejected; ConnectError → offline; ReadTimeout → timeout; unknown id 404; stats reasons |
 | `test_answer_busy` | holds `model_turn`, calls via `ASGITransport` → `busy` after `LLM_WAIT` |
@@ -83,7 +86,7 @@ Bash's `/tmp`). When checking answers from Git Bash with Python, decode response
 `Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M`). First start downloads ~260 MB of guide and ~400 MB of
 model into volumes. `MODEL=unsloth/gemma-4-E2B-it-GGUF:Q4_K_M` matches the box's model (platform decision 0018);
 `PORT=9000` changes the port; uncomment `ZIM_URL` in compose for the 80 MB Europe ZIM. Use the
-"Kansai airport to Osaka city centre" question when working on ranking. Check `GET api/stats`
+airport questions ("Kansai airport to Osaka city centre", "Narita airport to Tokyo") when working on ranking. Check `GET api/stats`
 for accept/reject rates. Inside the platform dev stack (`../airplanemode`, compose.dev.yaml) the
 app is built from this folder and served at http://localhost:8080/guide/.
 

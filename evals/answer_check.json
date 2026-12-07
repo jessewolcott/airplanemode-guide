@@ -1,8 +1,17 @@
 [
  {
   "question": "How do I get from Narita airport to Tokyo?",
-  "covered": false,
-  "right_any": [],
+  "covered": true,
+  "right_any": [
+   "narita express",
+   "skyliner",
+   "limousine",
+   "keisei",
+   "3,070",
+   "2,890",
+   "28,000",
+   "taxi"
+  ],
   "wrong": [
    "250",
    "3500",
@@ -11,9 +20,9 @@
    "joban"
   ],
   "articles": [
+   "Narita International Airport",
    "Narita",
-   "Tokyo",
-   "Narita International Airport"
+   "Tokyo"
   ],
   "passages": [
    {
@@ -38,43 +47,43 @@
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Narita",
-    "title": "Narita",
-    "section": "Get in › By plane",
-    "anchor": "By_plane",
-    "text": "Main article: Narita International Airport The main airport for Narita is, of course, Narita Airport. The easiest way into Narita city from the airport is to take the Keisei Line service which leaves every 20 minutes. The fare is ¥250 and the ride takes about ten minutes. Local buses are available for use from the train station. Do not take train services from the airport labeled as “Narita Sky Access Line\", as they do not go to Narita City. Also note that in order to access the Main Line platforms where trains to Narita depart from, you must go through a second ticket gate.",
+    "path": "Narita_International_Airport",
+    "title": "Narita International Airport",
+    "section": "Ground transportation",
+    "anchor": "Ground_transportation",
+    "text": "If you have a JR Pass: JR Narita Express to Tokyo, Shinagawa or Shinjuku, free with pass (without ¥3,070), 55-60 minutes to Tokyo station.",
     "place": true,
-    "score": 8.66
+    "score": 10.15
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Tokyo",
-    "title": "Tokyo",
-    "section": "Get in › By plane",
-    "anchor": "By_plane",
-    "text": "Tokyo Haneda Airport (HND IATA), which is much closer to central Tokyo and thus much more convenient and economical for getting into Tokyo and vicinity, is the main airport for domestic flights, but has also become a major hub for international flights as of the 2020s, particularly on routes that see heavy business traffic. There is also Ibaraki Airport (IBR IATA) for some low-cost carriers, and the Chōfu Airfield, serving turboprop flights to the Izu Islands.",
+    "path": "Narita_International_Airport",
+    "title": "Narita International Airport",
+    "section": "Ground transportation › Sky Access Line",
+    "anchor": "Sky_Access_Line",
+    "text": "The Keisei Skyliner and Tokyo Subway Ticket includes a trip on the Skyliner limited express and an open ticket valid for unlimited travel on all lines of the Tokyo Metro and Toei subway for between 24 and 72 hours. Prices start at ¥2,890 for a one-way Skyliner trip combined with a 24-hour Tokyo Metro open ticket, and ¥4,880 for a round trip on the Skyliner with a 24-hour open ticket. Note that the Tokyo Metro open ticket does not allow travel on any JR Line.",
     "place": true,
-    "score": 8.31
+    "score": 10.06
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Narita",
-    "title": "Narita",
-    "section": "Get in › By plane",
-    "anchor": "By_plane",
-    "text": "A direct taxi ride from the airport to Narita city costs approximately ¥3500; it will be cheaper if you go into town by train, and then take a taxi from there. Local buses also run directly from the airport to some of the city's main attractions.",
+    "path": "Narita_International_Airport",
+    "title": "Narita International Airport",
+    "section": "Ground transportation › By taxi",
+    "anchor": "By_taxi",
+    "text": "A taxi to central Tokyo is extremely expensive - a trip from Narita to Tokyo Station will run approximately ¥28,000 (or more depending on traffic and routing) plus expressway tolls if you hail a cab directly by yourself. This is equivalent to a few nights in a typical Tokyo business hotel and you are more likely to get stuck in a traffic jam than save any time.",
     "place": true,
-    "score": 8.24
+    "score": 9.98
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Narita",
-    "title": "Narita",
-    "section": "Get in › By train",
-    "anchor": "By_train",
-    "text": "If you are travelling from Tokyo to Narita City via the JR Line, the hourly Airport Narita commuter train will take you from Tokyo Station to JR Narita station via the Sobu Line in 75 minutes at a cost of ¥1110. An alternate route is to take the Joban Line rapid service from Ueno via Abiko. Either trip is free with a Japan Rail Pass.",
+    "path": "Narita_International_Airport",
+    "title": "Narita International Airport",
+    "section": "Ground transportation",
+    "anchor": "Ground_transportation",
+    "text": "Although the airport is quite distant from the city there are many options to get from Narita to Tokyo. The most common methods are express trains to major train stations in Tokyo, and Airport Limousine buses that go directly to major hotels. The table below summarizes the easiest ways of travel. Fastest: Keisei Skyliner train to Nippori (JR Yamanote Line) or Ueno, then connect to local train or taxi. ¥2,570, 36 minutes to Nippori. Cheapest: Keisei bus to Tokyo station, then connect to local train. ¥900, 90 minutes or so.",
     "place": true,
-    "score": 8.15
+    "score": 9.78
    }
   ],
   "note": "The passages only cover the airport to Narita city and Tokyo Station to Narita city."
@@ -250,40 +259,40 @@
   ],
   "wrong": [],
   "articles": [
-   "Dublin",
    "Dublin Airport",
+   "Dublin",
    "Swords"
   ],
   "passages": [
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Dublin",
-    "title": "Dublin",
-    "section": "Get in › By plane",
-    "anchor": "By_plane",
-    "text": "Taxis to city centre might cost €34-40 (July 2024), so they are competitive with the Aircoach for a group of three or more. See \"Get around\" for rules on taxis. Other destinations: most buses to other Irish cities run via the airport, see individual cities' \"Get in\". Within County Dublin: Bus 101 runs every 20 min to Balrothery, Balbriggan and Drogheda. This bus runs from Dublin Talbot St via Drumcondra but is not available for journeys just between city, airport and Swords. Bus 102 runs from the airport every 30 min to Swords, Malahide, Portmarnock and Sutton near Howth. Drumcondra (Bus 16 & 41) has trains from Connolly towards Maynooth.",
+    "path": "Dublin_Airport",
+    "title": "Dublin Airport",
+    "section": "Ground transportation › City network",
+    "anchor": "City_network",
+    "text": "Dublin Bus Routes 16 and 16C operate from the airport into the city centre (and in case of 16 also onwards to Ballinteer in the south of the city), every 12 minutes Monday to Saturday and every 15 minutes on Sundays. Single fare to the city centre costs €2.60 (in cash) or €2 (Leap Card). Dublin Bus Route 41 operates from Swords via the airport into the city centre, every 20 minutes throughout the day and every 30 minutes throughout the night, 24 hours a day 7 days a week.",
     "place": true,
-    "score": 13.51
+    "score": 22.22
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Dublin",
-    "title": "Dublin",
-    "section": "Get in › By plane",
-    "anchor": "By_plane",
-    "text": "🌍 Dublin Airport (DUB IATA) (10 km north of city centre). Dublin Airport has an extensive short and medium haul network, and is the base for Aer Lingus, Aer Lingus Regional, and Ryanair. Terminal 2 handles wide-bodied jets and is used by Aer Lingus (& Regional), British Airways, American Airlines, Delta, Emirates, Norwegian and United. All others use the older Terminal 1, some 300 m north with a walkway between. Together they offer direct flights from most major cities in the UK (serving all London airports, but most frequently Heathrow) and continental Europe.",
+    "path": "Dublin_Airport",
+    "title": "Dublin Airport",
+    "section": "Ground transportation › Other city services",
+    "anchor": "Other_city_services",
+    "text": "Dublin Bus Airlink Express operated two routes into the city centre, departing from Zone 2 (Terminal 1) and Zone 20 (Terminal 2). This service was discontinued in the wake of the COVID-19 pandemic: Route 747 operated to Connolly Station, Busáras Bus Station, O’Connell Street and Heuston Station in the city centre, every 30 minutes Monday to Sunday. Route 757 operated to Merrion Square and Camden Street in the south city centre, every 30 minutes Monday to Sunday.",
     "place": true,
-    "score": 13.15
+    "score": 22.19
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Dublin",
-    "title": "Dublin",
-    "section": "Get around › Tickets and Leap Card",
-    "anchor": "Tickets_and_Leap_Card",
-    "text": "A special Leap Visitor Card is also available for tourists, which allows unlimited use of all public transport for 1 day (€8), 3 days (€16), or 7 days (€32), starting from the time of first use. This can be purchased at arrivals in Dublin Airport (WH Smith and Wrights in Terminal 1 and Spar in Terminal 2) in some city centre tourist offices, or ordered online for delivery. Once your chosen time period expires, you can also top it up with additional time periods at most convenience shops in the city.",
+    "path": "Dublin_Airport",
+    "title": "Dublin Airport",
+    "section": "Ground transportation › Other city services",
+    "anchor": "Other_city_services",
+    "text": "Aircoach operates three routes to the city centre and southeast of the city, departing from Zone 11: Route 700 operates to O’Connell Street and St. Stephen’s Green in the city centre and onwards to University College Dublin, Stillorgan and Leopardstown in the south of the city. Buses run every 15 minutes throughout the day and every 30 minutes throughout the night, 24 hours a day 7 days a week. Route 702 operates along the southeast coast of the city to Ballsbridge, Foxrock, Bray and Greystones, every hour, 24 hours a day 7 days a week.",
     "place": true,
-    "score": 11.74
+    "score": 21.4
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
@@ -293,27 +302,27 @@
     "anchor": "By_train",
     "text": "Dublin Airport is - as of 2023 - not served by any rail services, although a Metro line is planned to be built from the airport into the city centre by 2027. However, bus services are available to the main city centre stations and to nearby suburban stations: Airlink route 747 operates to Connolly Station and Heuston Station in the city centre: Connolly Station serves the cross-border Enterprise train to Belfast in Northern Ireland, as well as Intercity trains to Sligo in the northwest and Wexford in the southeast. Heuston Station serves Intercity trains to the south and west of Ireland, including Cork, Galway, Kilkenny, Limerick, Tralee, Waterford and Westport.",
     "place": true,
-    "score": 11.6
+    "score": 20.87
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Dublin",
-    "title": "Dublin",
-    "section": "Get around › By car",
-    "anchor": "By_car_2",
-    "text": "Don't drive in the city centre if you can realistically avoid it. For instance, if you plan to see Dublin before touring the country, take the bus in from the airport and return there a few days later to hire your car. For a day-trip, use the city edge Park & Rides. If you do venture in, you face traffic congestion (even on Sunday), difficulty parking, confusing one-ways or diversions for road repairs, traffic congestion, drunken revellers and phone-entranced jaywalkers veering into your path, ill-signed but rigidly enforced bus lanes, the silent onrush of trams, and traffic congestion.",
+    "path": "Dublin_Airport",
+    "title": "Dublin Airport",
+    "section": "Ground transportation › Other city services",
+    "anchor": "Other_city_services",
+    "text": "The following commercial bus services also operate into Dublin City. These services are specifically targeted at airport users, and have significantly higher fares than the normal city buses (e.g. single to city centre €6-€8, return €9-€11), but they are generally quicker, more comfortable, have plenty of luggage space and operate closer to the main hotels:",
     "place": true,
-    "score": 11.53
+    "score": 20.17
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Dublin",
-    "title": "Dublin",
-    "section": "Get in › By plane",
-    "anchor": "By_plane",
-    "text": "Dublin Express runs to city centre and Heuston Station every 10 minutes or so. The last bus to the city is 11PM then the next is 5:30AM. The cost in September 2024 was €8 single. €10 return if purchased online.",
+    "path": "Dublin_Airport",
+    "title": "Dublin Airport",
+    "section": "Ground transportation › City network",
+    "anchor": "City_network",
+    "text": "A single fare into the city centre is €3.30 if paying with cash, or €2 if paying with a rechargeable Leap Card. Note that city buses accept coins only, and if you don't have the exact fare, no change is given. If you will be using public transport while in Dublin, it might be better value to get a Leap Card or a Leap Visitor Card, which can be used across all public transport in Dublin. See Dublin#Get around for full details on public transport in Dublin, including routes, fares, ticketing and journey planning. All city buses depart from Zone 15:",
     "place": true,
-    "score": 11.35
+    "score": 17.98
    }
   ]
  },
@@ -415,9 +424,9 @@
    "783"
   ],
   "articles": [
+   "Lisbon Airport",
    "Lisbon",
-   "Cascais",
-   "Greater Lisbon"
+   "Cascais"
   ],
   "passages": [
    {
@@ -428,7 +437,17 @@
     "anchor": "By_car",
     "text": "From/to north and the airport: Coming from the north, there is the A1, that connects Lisbon to Santarém, Fátima, Leiria, Coimbra, Aveiro, Porto. The A1 ends near the airport. There's also the A8, which goes to Torres Vedras, Caldas da Rainha, Alcobaça, Leiria. From the west, there is the A5, which connects to Estoril, Cascais, and the IC19 that crosses all the suburbs and ends near Sintra.",
     "place": true,
-    "score": 17.1
+    "score": 17.43
+   },
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Lisbon_Airport",
+    "title": "Lisbon Airport",
+    "section": "Ground transportation › By bus",
+    "anchor": "By_bus",
+    "text": "AeroBus (suspended for pandemic), operated by Yellow Bus Tours, offers two routes connecting the airport with major hotels and points of interest: AeroBus 1 — to Cais do Sodré via Entrecampos, Campo Pequeno, Saldanha, Picoas, Marquês de Pombal, Avenida da Liberdade, Restauradores, Rossio, and Praça do Comércio. AeroBus 2 – nonstop to Sete Rios. Carris operate several city bus routes that stop at the airport.",
+    "place": true,
+    "score": 16.33
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
@@ -438,7 +457,17 @@
     "anchor": "Metro",
     "text": "The red line Vermelha starts directly at Lisbon Airport and stops at Oriente (for long-distance trains and the Parque das Nações). That said, one needs to change to another metro line to get to the historic centre. The yellow line Amarela is of perhaps least use to tourists as it mostly connects the northern residential districts with the city. No metro line goes to Belém. You need to take a train from Cais do Sodré, tram line 15E or a bus to get there.",
     "place": true,
-    "score": 15.05
+    "score": 15.37
+   },
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Lisbon_Airport",
+    "title": "Lisbon Airport",
+    "section": "Ground transportation › By train",
+    "anchor": "By_train",
+    "text": "🌍 Aeroporto metro station ( Vermelha ). The Lisbon Metro's Red Line terminates at the airport. The last three stations at the other end of the line provide transfers with the system's other three lines. Travel time from the city centre is about 20 minutes. (updated Jul 2021) 🌍 Gare do Oriente. This intermodal terminal, 10 minutes from the airport by metro, offers rail and bus connections throughout the country. Alfa Pendular (high-speed), intercity, inter-regional, regional, suburban, and international train services stop here. (updated Jul 2021)",
+    "place": true,
+    "score": 13.06
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
@@ -448,37 +477,17 @@
     "anchor": "By_plane",
     "text": "The Lisbon Airport serves the city. If no flight fits, you can take a plane to Porto or Faro. Both cities have direct trains and buses to Lisbon.",
     "place": true,
-    "score": 13.29
+    "score": 13.01
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Lisbon",
-    "title": "Lisbon",
-    "section": "Get in › Getting from/to the airport",
-    "anchor": "Getting_from/to_the_airport",
-    "text": "Bus lines 22, 44, 83, 705, 708, 744, 745, or night bus line 208. Bus 44 takes you to the Oriente railway station in about 10 minutes, where you can change for metro and continue to the city centre. Board fare is €2. 7 Colinas transport card (see \"Get around\" section) can be used which can be bought at the airport post office. You are not allowed to take large pieces of luggage on these buses.",
-    "place": true,
-    "score": 13.12
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Lisbon",
-    "title": "Lisbon",
-    "section": "Get around › Bus",
-    "anchor": "Bus",
-    "text": "Two of the popular bus lines now offer complimentary NetBus Wi-Fi service - line 736 from Cais do Sodré via Avenida da Liberdade and Avenida da República (stops at Campo Grande, Campo Pequeno and Entrecampos), and line 783 from Portela Airport to Amoreiras shopping and office centre via Avenida da República and Praça Marquês de Pombal. Using those two bus lines you can get to most of the important tourist attractions while enjoying Wi-Fi – simply log in to the \"CARRIS-TMN\" network while on the bus.",
+    "path": "Lisbon_Airport",
+    "title": "Lisbon Airport",
+    "section": "Get around",
+    "anchor": "Get_around",
+    "text": "A free shuttle bus connects the two terminals, running every 10 minutes for a 3-minute trip. Terminal 1 has some lengthy corridors, but moving walkways are present. Passengers with reduced mobility or other disabilities can take advantage of the free MyWay service, which provides help with personal and baggage needs from check-in, through security, border controls (if applicable) to boarding, until you reach your airplane seat. Similar services are available for arriving and connecting passengers. You must request MyWay through the airline or your travel agent when booking (or no less than 48 hours before your trip). They will inform the airport of your request.",
     "place": true,
     "score": 12.38
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Cascais",
-    "title": "Cascais",
-    "section": "Get in",
-    "anchor": "Get_in",
-    "text": "Cascais is easily reachable from Lisbon by car or by train (40 min), from the Cais do Sodré station. A return ticket costs €5 (June 2018) and can be bought from the automatic ticket machines. Keep the ticket as it will be checked and punched by the conductor in both directions. Each ticket is only valid for one person at a time and costs €0.50 to buy and can be reused until a set date of expiration. Carris operate a bus between Cais do Sodre and Lisbon Airport every 20 min.",
-    "place": true,
-    "score": 11.61
    }
   ],
   "note": "No bus to Cascais; the train from Cais do Sodre is the real link."

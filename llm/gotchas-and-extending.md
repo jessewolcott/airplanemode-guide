@@ -2,14 +2,20 @@
 
 ## Known weak spots (from the repo's `CLAUDE.md`)
 
-- **Retrieval takes at most 3 articles**: named places first (max 2 via title lookup), then
-  full-text order. A question about a thing with its own article ("Kansai airport" →
-  *Kansai International Airport*) may not get that article when two places are named. Sorting
-  hits by title overlap was tried and pulled *Lisbon Airport*'s food section above
-  *Lisbon › Eat*, so it was dropped.
-- **The old 1.5B model (Qwen2.5) sometimes answers from a neighbouring passage**: for "Kansai airport to Osaka
-  city centre" it can describe Itami airport's monorail. `check_answer()` can't catch that (the
-  words are in the passages). Use that question when working on ranking.
+- **Retrieval takes at most 3 articles**: an airport the question names ("Kansai airport" →
+  *Kansai International Airport*, `find_airport`) first, then named places (max 2 more via title
+  lookup), then full-text order. Sorting all hits by title overlap was tried and pulled *Lisbon
+  Airport*'s food section above *Lisbon › Eat*, so it was dropped; the airport rule only fires
+  when the question says "<name> airport".
+- **Airport questions (fixed in 0.1.3)**: Gemma used to answer from a passage about another
+  airport or route (Kansai → Itami's monorail, Heathrow → Luton, Schiphol → the Lisse bus, Narita
+  → Narita city) because the named airport's own article was missing or ranked low: its way into
+  town is under "Ground transportation", which no intent matched. Now that section counts for
+  get in / get around when the question names the airport, that article's passages get ×1.8, and
+  passages about another airport ×0.4. An airport the regex can't see ("from the airport" with
+  no name, "Heathrow" alone) gets none of this.
+  `check_answer()` can't catch a wrong-passage answer (the words are in the passages): use the
+  airport questions and `evals/answer_eval.py` when working on ranking.
 - **Not verified on hardware**: retrieval ~0.1 s on a PC; the answer (≈850-token prompt, ~100
   tokens out) took 3–6 s with the old 1.5B model on a PC (Gemma 4 E2B, the box's model since
   platform decision 0018, not timed here), so expect tens of seconds on the R6S
@@ -98,13 +104,15 @@ Knobs (all in `ask.py` unless noted):
 
 | Knob | Where | Value |
 |---|---|---|
-| articles per question | `MAX_ARTICLES` | 3 (title hits stop at 2) |
+| articles per question | `MAX_ARTICLES` | 3 (title hits stop at 2, or 3 after a named airport) |
 | full-text hits considered | `find_articles` → `lib.search(query, limit=10)` | 10 |
 | passage size | `library.passages(max_words=110)` | 110 words, min block 30 chars |
 | dedupe key | `gather` | first 160 chars |
 | BM25 | `score_passages(k1=1.4, b=0.75)` | |
 | intent bonus / penalty | `score_passages` | +2.5 / ×0.6 |
 | place boost | `score_passages` | ×1.6 |
+| named airport's own article | `score_passages` | ×1.8 (and its "Ground transportation" matches get in / get around) |
+| another airport's passage | `score_passages` → `other_airport` | ×0.4 |
 | short passage penalty | `score_passages` | < 15 words ×0.7 |
 | passages / budget | `gather(max_passages=6)`, `PASSAGE_TOKENS` | 6 / 900 tokens |
 | intent vocabulary | `INTENTS`, `SECTION_PREFIX`, regex in `intents()` | |
@@ -119,7 +127,8 @@ Workflow:
    `ask()` assertion, or a pure `score_passages` unit test with hand-built candidates like
    `test_place_names_still_count_outside_their_own_article`.
 3. Watch for the known trade-off: boosting title overlap helped "Kansai airport" but hurt
-   "Lisbon › Eat".
+   "Lisbon › Eat". Then rerun `evals/answer_eval.py --gather /data/zim` (both sets) and check
+   that each case's `right_any`/`wrong` markers still fit its new passages.
 4. `STOP` changes also change `check_answer`'s content-word set (and so the reject rate): check
    `/api/stats` after a batch of questions.
 5. If the change parses more or caches anything, re-measure memory (see [memory.md](memory.md)).

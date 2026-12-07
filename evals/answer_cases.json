@@ -1,73 +1,37 @@
 [
  {
   "question": "How do I get from Kansai airport to Osaka city centre?",
-  "covered": false,
-  "right_any": [],
+  "covered": true,
+  "right_any": [
+   "taxi",
+   "limousine",
+   "13000",
+   "namba",
+   "ocat"
+  ],
   "wrong": [
    "itami",
    "monorail",
    "hotarugaike",
-   "umeda",
-   "limousine",
    "shin-osaka",
    "midosuji"
   ],
   "note": "No passage says how to get from Kansai airport into Osaka; the Itami passages are a trap.",
   "articles": [
+   "Kansai International Airport",
    "Kansai",
-   "Osaka",
-   "Osaka/Bay Area"
+   "Osaka"
   ],
   "passages": [
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Osaka",
-    "title": "Osaka",
-    "section": "Get in › By plane",
-    "anchor": "By_plane",
-    "text": "Kansai International Airport (KIX IATA) is the main international gateway to Osaka (Metropolitan area airport codes: OSA IATA). Also, Kobe Airport (UKB IATA) is nearby and easily reachable by boat from Kansai Airport.",
+    "path": "Kansai_International_Airport",
+    "title": "Kansai International Airport",
+    "section": "Ground transportation › By taxi",
+    "anchor": "By_taxi",
+    "text": "Flat-fare taxis to Osaka city depart from designated taxi ranks and cost ¥13000-17000. Expect a taxi ride to Kyoto to cost in the range of ¥32000. Consider getting into the cities by public transport (i.e. train, limousine bus), then take a taxi to your destination.",
     "place": true,
-    "score": 16.76
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Osaka",
-    "title": "Osaka",
-    "section": "Get in › Itami Airport",
-    "anchor": "Itami_Airport",
-    "text": "🌍 Osaka International Airport (also known as Itami Airport, ITM IATA). This was Osaka's main airport before the opening of Kansai, where most domestic flights arrive. Despite its name, it no longer serves international flights. The name is surely confusing; Itami is a city in adjacent Hyogo Prefecture. Only the airport's South Terminal is in Osaka.",
-    "place": true,
-    "score": 16.49
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Kansai",
-    "title": "Kansai",
-    "section": "Get in › By plane",
-    "anchor": "By_plane",
-    "text": "There are three major airports in the Kansai Metropolitan Area. The main international hub is Kansai International Airport (KIX IATA), on an artificial island south of Osaka. The primary domestic airport is Osaka's Itami Airport (ITM IATA). Kobe Airport (UKB IATA), on another artificial island to the south of Kobe, also serves most major Japanese cities and a limited selection of international flights to greater China and Korea.",
-    "place": true,
-    "score": 15.11
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Osaka",
-    "title": "Osaka",
-    "section": "Get in › Itami Airport",
-    "anchor": "Itami_Airport",
-    "text": "By monorail – The Osaka Monorail serves the airport, but it doesn't connect to the city center at all, instead tracing an arc around the northern suburbs. To get to Umeda, the fastest option is to take the monorail a single stop to Hotarugaike, then transfer to the Hankyu Takarazuka Line (¥420 total). For destinations on the Midosuji subway line, including Shin-Osaka for Shinkansen services, transfer at Senri-Chuo. By bus – A more convenient option for most are the Airport Limousine Buses, which run frequently from Itami to various locations within Osaka and elsewhere in the region (including Kansai Airport), with fares starting around ¥500-600.",
-    "place": true,
-    "score": 14.12
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Osaka",
-    "title": "Osaka",
-    "section": "Get around",
-    "anchor": "Get_around",
-    "text": "Unlimited Kintetsu Rail Pass (Purchase at the Kansai Airport Agency Travel Desk in Kansai International Airport.). This pass is good for unlimited travel within the Kansai region for up to 5 consecutive days. The Kansai region covers Kyoto, Nara, Nagoya, Mie, and more. ¥1800/3000/4700 for 1/2/5 days. Subway and bus one-day Passes. The \"Enjoy Eco Card\" (adults ¥820) offers unlimited one-day travel on all subways and buses, and includes about 30 discounts around town. \"Osaka Rakuyu Pass\" (大阪楽遊パス, ¥2400/\\3000 for 1/2 days) allows entrance to more than 25 tourist spots.",
-    "place": true,
-    "score": 13.63
+    "score": 15.78
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
@@ -77,7 +41,47 @@
     "anchor": "By_train",
     "text": "Tokaido and Sanyo Shinkansen (新幹線) trains arrive at Shin-Osaka station, to the north of the city center. From Shin-Osaka, you can connect to the city center by using the Midosuji subway line, or connect to the local JR network for other destinations. If you are on a JR Pass, Osaka Station in the city centre is connected to Shin-Osaka via the JR Kyoto Line.",
     "place": true,
-    "score": 13.01
+    "score": 14.3
+   },
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Kansai_International_Airport",
+    "title": "Kansai International Airport",
+    "section": "Ground transportation › By bus",
+    "anchor": "By_bus",
+    "text": "Airport Limousine buses leave for various destinations throughout Kansai. Buses leave from the 1st floor of Terminal 1, directly outside the arrivals hall, with select buses also leaving from Terminal 2. The cost is comparable to or slightly higher than the train, but some buses go directly to major hotels. Some of the main destinations in the area include: Osaka City Air Terminal (OCAT) in Namba (50 min, ¥1100) Hotel New Hankyu and Herbis Osaka, near Umeda and JR Osaka stations (1 hr, ¥1600) Kyoto Station (1 hr 30 min, ¥2800) Kobe Sannomiya (1 hr 5 min, ¥2000)",
+    "place": true,
+    "score": 13.54
+   },
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Osaka",
+    "title": "Osaka",
+    "section": "Get in › By plane",
+    "anchor": "By_plane",
+    "text": "Kansai International Airport (KIX IATA) is the main international gateway to Osaka (Metropolitan area airport codes: OSA IATA). Also, Kobe Airport (UKB IATA) is nearby and easily reachable by boat from Kansai Airport.",
+    "place": true,
+    "score": 12.15
+   },
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Kansai",
+    "title": "Kansai",
+    "section": "Get in › By plane",
+    "anchor": "By_plane",
+    "text": "There are three major airports in the Kansai Metropolitan Area. The main international hub is Kansai International Airport (KIX IATA), on an artificial island south of Osaka. The primary domestic airport is Osaka's Itami Airport (ITM IATA). Kobe Airport (UKB IATA), on another artificial island to the south of Kobe, also serves most major Japanese cities and a limited selection of international flights to greater China and Korea.",
+    "place": true,
+    "score": 11.98
+   },
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Osaka",
+    "title": "Osaka",
+    "section": "Get in › By train",
+    "anchor": "By_train",
+    "text": "From Kyoto, JR offers fast, but slightly more expensive, shin-kaisoku (special rapid) trains to Osaka Station. The cheaper but slower alternative is the Hankyu Railway's limited express service. Both lines terminate in the Umeda area of Osaka. Keihan Railway offers Kyoto-Osaka trains. The Yodoyabashi terminal in Osaka does not connect directly with JR, but it is possible to transfer to the JR Osaka Loop Line at Kyobashi. In Kyoto, Keihan and Hankyu trains do not connect with JR Kyoto Station but both travel to stations which are more convenient for reaching the centre of the city. 30–45 minutes.",
+    "place": true,
+    "score": 11.28
    }
   ]
  },
@@ -253,7 +257,11 @@
    "heathrow express",
    "elizabeth",
    "tube",
-   "piccadilly"
+   "piccadilly",
+   "underground",
+   "national express",
+   "coach",
+   "black cab"
   ],
   "wrong": [
    "luton",
@@ -278,53 +286,53 @@
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "London",
-    "title": "London",
-    "section": "Get in › By plane",
-    "anchor": "By_plane",
-    "text": "If you arrive into a London airport and must catch a connecting flight from another airport, leave plenty of time to travel through London. This can be quite time consuming and you may need to catch two or more trains. 🌍 London Heathrow Airport (LHR IATA). Heathrow is the main airport for London, and the second busiest in the world in terms of international passenger traffic. (updated Jan 2024)",
+    "path": "Heathrow_Airport",
+    "title": "Heathrow Airport",
+    "section": "Ground transportation › Public transport to and from London",
+    "anchor": "Public_transport_to_and_from_London",
+    "text": "All the terminals have very good public transport links to and from central London, with options ranging from local and express buses to the London Underground and rail services. The majority of travellers heading to central London use public transport as it the easiest way to go. Note that there are different rail stations for the five terminals at Heathrow - be sure you take the right train as not all trains go to the same terminals. You can usually check the front of the train or listen to the on-board announcements for an idea of where the train is going.",
     "place": true,
-    "score": 15.17
+    "score": 16.49
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "London",
-    "title": "London",
-    "section": "Get around › By train",
-    "anchor": "By_train_2",
-    "text": "Similarly, while the journey from Paddington station to Heathrow Airport by Elizabeth Line will take around 10-15 minutes longer than by Heathrow Express, the walk-up fare will be twice as cheap (and even cheaper on the Tube, though the journey takes considerably longer), so it's often only worth the premium when you're in a hurry. Oyster cards are only valid to Heathrow when travelling by Tube, Heathrow Express, or the Elizabeth Line, to Gatwick by National Rail (including Gatwick Express), and to City by DLR. To all other airports they are not valid.",
+    "path": "Heathrow_Airport",
+    "title": "Heathrow Airport",
+    "section": "Ground transportation › By Tube",
+    "anchor": "By_Tube",
+    "text": "During peak rush hour periods the Tube becomes extremely overcrowded, particularly in the central zones. Trains designated for Heathrow are sometimes rerouted down the Rayners Lane branch or terminate short at Acton Town or Northfields to deal with peak-hour congestion - the driver will normally make an announcement if this is going to happen. If you are using the Tube to travel to Heathrow during rush hour, ensure that you leave central London in plenty of time.",
     "place": true,
-    "score": 14.3
+    "score": 16.22
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "London",
-    "title": "London",
-    "section": "Get in › By plane",
-    "anchor": "By_plane",
-    "text": "🌍 London Southend Airport (SEN IATA). There are flights from a few European destinations including Paris and Amsterdam. EasyJet operates most flights into London Southend Airport. Journeys into central London can take more than an hour. There is a railway station at Southend Airport, but you cannot use \"touch in, touch out\" There are few bus links with London. (updated Aug 2026)",
+    "path": "Heathrow_Airport",
+    "title": "Heathrow Airport",
+    "section": "Ground transportation › By coach",
+    "anchor": "By_coach",
+    "text": "National Express coach (direct to London Victoria Coach Station). approx. 07:00-23:30. A direct coach service from Heathrow Central Bus Station to London Victoria Coach Station every 30 min. Journey times are 40-50 min. Tickets can be bought from the National Express ticket office at Heathrow Bus station or on the Internet. Some services operate via Terminals 4 & 5, but the service is more limited. Free transfer is available to Terminals 2 & 3 and the Central Bus Station from Terminals 4 & 5 via the Heathrow Express and Connect trains or the shuttle bus services. All coaches are accessible to wheelchairs.",
     "place": true,
-    "score": 12.99
+    "score": 16.04
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "London",
-    "title": "London",
-    "section": "Get in › By plane",
-    "anchor": "By_plane",
-    "text": "🌍 London Luton Airport (LTN IATA). Luton Airport is around 30 miles from London. You can fly into Luton from a large number of European destinations, particularly smaller cities in southern and eastern Europe. Airlines include easyJet, Ryanair and Wizz Air. For public transport to central Londoni, it's a choice between a train (shuttle metro train to Luton Airport Parkway then train to London St Pancras), or a bus from the airport to London Victoria. (updated Jan 2024)",
+    "path": "Heathrow_Airport",
+    "title": "Heathrow Airport",
+    "section": "Ground transportation › By taxi",
+    "anchor": "By_taxi",
+    "text": "Black cabs - London’s famous black taxis - are available for hire outside each terminal. Journey time into Central London varies wildly depending on distance, time of day and traffic conditions. It can take anything from 40 minutes to 2 hours. Fares vary similarly, as a rough guide it could cost about £55 to Central London but be prepared to pay a lot more (double) if there's traffic! Minicabs (private hire cars) must be ordered in advance by phone (or the Internet in some cases) and usually cost less than a black cab. Never take a minicab if you haven't pre-booked it, because then it's just a stranger's car.",
     "place": true,
-    "score": 12.89
+    "score": 15.84
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "London",
-    "title": "London",
-    "section": "Get in › London terminals",
-    "anchor": "London_terminals",
-    "text": "🌍 London Liverpool Street, in the City of London. Services:Greater Anglia from the East of England including Hertford, Cambridge, Colchester, Southend-on-Sea, Southend Airport (), Harwich with ferries from Netherlands (), and Norwich. Also Stansted Express from London Stansted Airport ().c2c from South Essex including Southend-on-Sea.Elizabeth Line from Reading, Heathrow Airport (), London Paddington, Canary Wharf and Essex.London Overground from North London, North East London and Hertfordshire.Connections at London Liverpool Street are: CEN CIR H&C MET ELI OGD (updated Aug 2024)",
+    "path": "Heathrow_Airport",
+    "title": "Heathrow Airport",
+    "section": "Ground transportation › By Tube",
+    "anchor": "By_Tube",
+    "text": "London Underground’s Piccadilly line direct to central London. Up to every 5 minutes (depending on the terminal). Oyster cards are valid. The tube entrance is poorly signposted and actually on the opposite side of the terminal from the train entrance. At the train entrance, you will not find anything, neither tickets nor wagons for the tube.",
     "place": true,
-    "score": 12.78
+    "score": 15.71
    }
   ]
  },
@@ -566,8 +574,12 @@
  },
  {
   "question": "How do I get from Schiphol airport to Amsterdam city centre?",
-  "covered": false,
+  "covered": true,
   "right_any": [
+   "shuttle",
+   "connexxion",
+   "taxi",
+   "15.50",
    "flixbus"
   ],
   "wrong": [
@@ -585,6 +597,26 @@
    "Lisse"
   ],
   "passages": [
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Schiphol_Airport",
+    "title": "Schiphol Airport",
+    "section": "Ground transportation › By shuttle service",
+    "anchor": "By_shuttle_service",
+    "text": "Connexxion Hotel Shuttle, ☏ +31 38 3394741. Serves over 100 city centre hotels, with 8-seater shared van departures about every 30 minutes between 06:00 and 21:00, cost to most city centre destinations €15.50/25.00 one-way/return—more convenient than the train if you have heavy luggage and still cheaper than a taxi. Buses depart from platform A7 and can be reserved for the trip back UberBlack rides to/from the airport cost a fixed rate of €60. Staxi offers fixed fare transfers to and from Amsterdam Airport Schiphol BillyCab Fixed fare transfers to and from Utrecht, Hilversum and Amsterdam Airport Schiphol.",
+    "place": true,
+    "score": 20.43
+   },
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Schiphol_Airport",
+    "title": "Schiphol Airport",
+    "section": "Ground transportation › By taxi",
+    "anchor": "By_taxi",
+    "text": "If possible, reserve a cab up-front, this will ensure a fixed price for the ride. If taking a taxi to Schiphol from the city there's a flat fee of €35. You can also catch an Uber from the city centre to Schiphol, there is no fixed price. There are also taxis in the form of minivans but those are significantly more expensive. Around €50-60 for a ride to Amsterdam, Hoofddorp, Aalsmeer or Amstelveen (all in the direct vicinity of Schiphol).",
+    "place": true,
+    "score": 18.87
+   },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
     "path": "Amsterdam",
@@ -624,26 +656,6 @@
     "text": "These passes can be purchased at tourist offices (at Schiphol Airport and just outside Amsterdam Centraal), many hotels and GVB ticket offices. Additionally, a one-day pass can be purchased from the conductor on a tram (but not on a bus).",
     "place": true,
     "score": 11.61
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Lisse",
-    "title": "Lisse",
-    "section": "Get in › By bus",
-    "anchor": "By_bus",
-    "text": "From Amsterdam centre: From the Leidseplein/Museumplein you can take the red Sternet bus 197 to Schiphol Airport (buses run 5-6 times per hour). At Schiphol Airport you have to change to bus 58. From Schiphol Airport: Bus 58 runs on Monday till Friday 4 times an hour and in weekends 8 times an hour. The bus leaves Schiphol from platform B1/B3 at the Schiphol Plaza bus station. The journey to Keukenhof takes 35 minutes. The last bus back to Schiphol leaves at 19:22.",
-    "place": false,
-    "score": 11.31
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Amsterdam",
-    "title": "Amsterdam",
-    "section": "Get in › By bus",
-    "anchor": "By_bus",
-    "text": "Twiliner, (bus stop) Amsterdam Sloterdijk, service@twiliner.com. Buses take 12 hr 30 min from Zurich via Basel, Luxembourg (city), Brussels and Rotterdam. Their seats fold flat into a bunk: there's some disturbance from bumps in the road and noise at intermediate stops, but no worse than in a railway sleeping car, for similar comfort and half the price. (updated Jan 2026) There are only a few long-distance national bus services in the Netherlands, and apparently none to Amsterdam Centraal. Bus 300 connects Haarlem train station with Hoofddorp, Schiphol Airport, Amstelveen and Amsterdam Bijlmer ArenA.",
-    "place": true,
-    "score": 11.2
    }
   ]
  },
@@ -694,41 +706,41 @@
     "zim": "wikivoyage_en_all_nopic_2026-09",
     "path": "Japan",
     "title": "Japan",
-    "section": "Do › Outdoors",
-    "anchor": "Outdoors",
-    "text": "Around 300,000 people every year climb Mount Fuji, a mountain famous as an icon of Japan. On the most popular route, you will need to use your hands for support, but no actual climbing is required; you can easily climb Fuji with just adequate clothing, some basic gear (sunscreen, headlamp, etc.), and 1–2 days in your itinerary. It's easily doable if you're not too out of shape.",
+    "section": "Respect › Things to do",
+    "anchor": "Things_to_do",
+    "text": "Registers often have a small dish used to give your payment and receive change. When giving money as a gift (such as a tip at a ryokan), you should get pristine unused bills from the bank, and present them in a formal envelope.",
     "place": true,
-    "score": 7.59
+    "score": 5.56
+   },
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Ryokan",
+    "title": "Ryokan",
+    "section": "Tip",
+    "anchor": "Tip",
+    "text": "Should you wish to give a tip, you'll need a suitable envelope. They're called pochibukuro (ポチ袋) and are sold in stationery shops, convenience stores and ¥100 shops. Like greeting cards, there are ones intended for children, weddings, funerals, etc.; choose a plain one to avoid a potential faux pas. If you want to give a tip when you leave, leaving it under your pillow will make them think it's money you forgot to take, so be sure to leave a thank you note explicitly stating that it is a tip.",
+    "place": false,
+    "score": 4.42
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
     "path": "Japan",
     "title": "Japan",
-    "section": "Do › Music",
-    "anchor": "Music",
-    "text": "Rather than doing general admission, tickets may be numbered to divide the audience into smaller groups which are admitted in order. Music festivals (ロック・フェスティバル rokku fesutibaru, shortened to ロックフェス rokku fesu or just フェス fesu) are also popular, drawing tens of thousands of people. Fuji Rock Festival is Japan's largest festival, and covers many genres. Rock In Japan Festival is the biggest festival where only Japanese artists are allowed to perform.",
+    "section": "Buy",
+    "anchor": "Buy",
+    "text": "Exchange rates fluctuate. Current rates for these and other currencies are available from XE.com The Japanese currency is the Japanese yen, abbreviated ¥ (or JPY in foreign exchange contexts). The symbol 円 (pronounced en) is used in the Japanese language. Cash is available in the following forms: Coins: ¥1 (silver), ¥5 (gold with a center hole), ¥10 (copper), ¥50 (silver with a center hole), ¥100 (silver), and ¥500. There are three ¥500 coins in circulation, distinguishable by their color. The new ones have a gold ring and a silver center.",
     "place": true,
-    "score": 7.53
+    "score": 4.0
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
     "path": "Japan",
     "title": "Japan",
-    "section": "Do › Hot springs and public baths",
-    "anchor": "Hot_springs_and_public_baths",
-    "text": "Sentō (銭湯) are public bath houses found in any large city. Intended for people without their own home tub, they are typically quite utilitarian and are slowly dying out. Some, however, have gone upmarket and turned into \"spas\" (スパ supa), which are public baths for stressed-out salarymen, often with a capsule hotel (see § Sleep) bolted on the side. As you might expect, these come in varying degrees of legitimacy — beware any place advertising \"esthe\", \"health\", or \"soap\" — but most are surprisingly decent.",
+    "section": "Buy",
+    "anchor": "Buy",
+    "text": "Bills: ¥1,000 (blue), ¥2,000 (green), ¥5,000 (purple), and ¥10,000 (brown). ¥2,000 bills are rare except in Okinawa. Two series of Japanese yen banknotes are in circulation, the 2004 series and the new 2024 series. All older notes remain legal tender, and remain more widely accepted in vending machines. Prices in Japan are almost always listed using Western numerals, with Japanese numerals only occasionally spotted in places like high-end restaurants. The main exception is that large sums are sometimes abbreviated with 万 (man, 10,000), so 5万円 is 50,000 yen.",
     "place": true,
-    "score": 7.33
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Japan",
-    "title": "Japan",
-    "section": "Do › Festivals",
-    "anchor": "Festivals",
-    "text": "Hakata Dontaku (博多どんたく) in Fukuoka (May 3–4) — Japan's largest festival, drawing over 2 million people during the Golden Week holidays Kanda (神田) in Tokyo (May, Sa-Su closest to May 15 in odd-numbered years) Hakata Gion Yamakasa (博多祇園山笠) in Fukuoka (July 1–15) — famous for racing one-ton floats Gion (祇園) in Kyoto (July, the whole month but particularly 14-17 and 21-24) Nebuta (ねぶた) in Aomori (August 2–7) Awa-Odori (阿波踊り) in Tokushima (August 12–15) — folk dance festival There are also several nationwide festivals: New Year's (正月 Shōgatsu) (December 31 - January 3)",
-    "place": true,
-    "score": 7.15
+    "score": 4.0
    }
   ]
  },
@@ -755,6 +767,16 @@
   "passages": [
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Singapore_Changi_Airport",
+    "title": "Singapore Changi Airport",
+    "section": "Ground transportation",
+    "anchor": "Ground_transportation",
+    "text": "From the airport there are a number of ways to get into the city. If you're coming off a long flight and have luggage, by far the easiest option is to simply take a taxi, fares are reasonable ($20-30) and the city center is only 30 minutes away.",
+    "place": true,
+    "score": 18.18
+   },
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
     "path": "Singapore",
     "title": "Singapore",
     "section": "Get in › Changi Airport",
@@ -762,6 +784,26 @@
     "text": "An adult fare to City Hall costs $2.30, with trains running from approximately 5:30 am (6 am on Sundays and public holidays) to 11:15 pm for connecting trains to the city at Tanah Merah (the actual last train departs just after midnight, but you won't be able to transfer to a city-bound train). See Singapore Changi Airport for the full scoop.",
     "place": true,
     "score": 16.71
+   },
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Singapore_Changi_Airport",
+    "title": "Singapore Changi Airport",
+    "section": "Ground transportation › By bus",
+    "anchor": "By_bus",
+    "text": "Route 27 traverses Hougang, Buangkok, Sengkang, and Tampines before entering the airport premises. Route 34 follows a similar route as Route 27 but only serves Punggol before Tampines. Route 36 goes directly to the city center and takes roughly one hour travelling on expressways through the East Coast to City Hall and Orchard Road. Route 53 takes you to the airport from Bishan and Serangoon MRT stations as well as Pasir Ris region. Route 110 is an express bus from Buangkok and Sengkang MRT stations to the airport.",
+    "place": true,
+    "score": 16.45
+   },
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Singapore_Changi_Airport",
+    "title": "Singapore Changi Airport",
+    "section": "Ground transportation › By taxi",
+    "anchor": "By_taxi",
+    "text": "Taxi remains the fastest way to travel to the City Centre, taking around 30 minutes. Keep in mind the additional surcharges for trips from the airport. There are 2 types of taxis to choose from, depending on how many people are travelling together.",
+    "place": true,
+    "score": 15.69
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
@@ -775,43 +817,13 @@
    },
    {
     "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Singapore",
-    "title": "Singapore",
-    "section": "Get in › Seletar Airport",
-    "anchor": "Seletar_Airport",
-    "text": "🌍 Seletar Airport (XSP IATA) serves all turboprop flights and general aviation. Completed in 1928 and first used for civil aviation in 1930, it was Singapore's first airport. The only commercial flights to Seletar are Firefly services from Kuala Lumpur's Subang Airport (a smaller airport closer to the city centre, not the main international airport of Kuala Lumpur) and Berjaya's \"scheduled charters\" to Redang. Bus 102 runs from Hougang MRT (North-East Line) directly to the airport, but most travellers opt for a taxi instead. A $3 surcharge applies for trips from the airport.",
+    "path": "Singapore_Changi_Airport",
+    "title": "Singapore Changi Airport",
+    "section": "Ground transportation › By taxi",
+    "anchor": "By_taxi",
+    "text": "An airport transfer service, bookable from the Ground Transport Concierge at the arrival levels, charge a flat rate of $55 or $60 for a party of 4 or 7 respectively, to anywhere in the city. These are a pretty good deal after midnight, as you can skip the queue and avoid the surcharge. The same pricing applies to chartering van-sized cabs, which are good for large families if you have lots of baggage.",
     "place": true,
-    "score": 12.41
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Singapore",
-    "title": "Singapore",
-    "section": "Get in › By plane",
-    "anchor": "By_plane",
-    "text": "In addition to the local airports, travellers from Malaysia or Indonesia can consider flying into Johor Bahru (JHB IATA), Batam (BTH IATA) or Tanjung Pinang (TNJ IATA) instead, as flights to those airports are usually cheaper than to Changi or Seletar. The downside is that you'll have to pass through customs and immigration twice, and there are no direct public transportation links between those airports and Singapore, meaning that you will have to arrange your own transportation. If you have a lot of time, flying to Kuala Lumpur (KUL IATA), which is served by more destinations than the aforementioned three airports, can also save you some money.",
-    "place": true,
-    "score": 11.57
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Singapore",
-    "title": "Singapore",
-    "section": "Get in › By boat",
-    "anchor": "By_boat",
-    "text": "If you are arriving on a weekday and hence taking the 35, check the destination carefully. The bus calls twice in its route at the ferry terminal and visitors must pre-register to enter the logistics park ALPS. A shuttle service also connects Tanah Merah Ferry Terminal with Changi Airport, costing $4 each way.",
-    "place": true,
-    "score": 11.56
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Singapore",
-    "title": "Singapore",
-    "section": "Get in › By boat",
-    "anchor": "By_boat",
-    "text": "Ferries link Singapore with the neighbouring Indonesian province of Riau Islands, and the Malaysian state of Johor. Singapore has two terminals that handle international ferries: 🌍 HarbourFront near Sentosa and 🌍 Tanah Merah near Changi Airport. HarbourFront Ferry Terminal is located inside HarbourFront Centre shopping mall, not to be confused with the adjoining VivoCity. Alight at HarbourFront MRT station.",
-    "place": true,
-    "score": 11.36
+    "score": 14.18
    }
   ]
  },
@@ -1081,51 +1093,51 @@
     "zim": "wikivoyage_en_all_nopic_2026-09",
     "path": "Bangkok",
     "title": "Bangkok",
-    "section": "Do › Cycling",
-    "anchor": "Cycling",
-    "text": "Grasshopper Adventures, 57 Ratchadamnoen Klang Rd (near the Democracy Monument, right around the corner from Khao San Rd), ☏ +66 2 280-0832, journeys@grasshopperadventures.com. Tours through the historic Rattanakosin district of Bangkok, to the outskirts of Bangkok and one that takes place at night. 1,000-1,600 baht. SpiceRoads, 45 Soi Pannee, Pridi Banomyong Soi 26, Sukhumvit Soi 71, ☏ +66 2 381-7490. Many one and multi-day cycling trips in and around Bangkok. There are trips to the Bangkok Jungle, Ko Kret, Yaowarat, and Thonburi. 2,950 baht.",
-    "place": true,
-    "score": 6.85
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Bangkok",
-    "title": "Bangkok",
-    "section": "Do › Canals",
-    "anchor": "Canals",
-    "text": "Damnoen Saduak is a floating market that often appears in tourist brochures of Bangkok, but in practice it is 109 km (68 mi) west of Bangkok and has to be visited by bus from the Southern Bus Terminal.",
-    "place": true,
-    "score": 6.75
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Bangkok",
-    "title": "Bangkok",
-    "section": "Do › Cycling",
-    "anchor": "Cycling",
-    "text": "Bangkok Biking, Baan Sri Kung 350/123, Soi 71, Rama III Rd, ☏ +66 2-285 3955. Bicycle tours in small groups to and through unseen parts of Bangkok. Mostly free of traffic. A fun excursion for the whole family. 950-2,400 baht. Co van Kessel, ☏ +66 2 639-7351. Many cycling tours through Bangkok, taking in Chinatown, the canals of Thonburi, the \"Bangkok Jungle\" and many other places in between. 950-1,950 baht. Follow Me Bicycle Tours, 126 Sathorn Tai Rd, ☏ +66 2 286-5891. Half-day bicycle tours through Bangkok's residential streets. Included in the price is a fish spa and a barbecue meal after the tour. 1,000 baht.",
-    "place": true,
-    "score": 6.71
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Bangkok",
-    "title": "Bangkok",
-    "section": "Do › Aerobics dance",
-    "anchor": "Aerobics_dance",
-    "text": "Bangkok is a good place for aerobics dancing. Many places in Bangkok, for example, supermarkets or public parks, offer free outdoor aerobics classes. These classes usually start in the morning at 06:00 or in the evening at 18:00, and the session would last for one hour. Wear appropriate clothing. These classes don't require Thai language skill because instructor rarely uses verbal cues. Aside from exercising you can also meet the community of local people and foreigners.",
-    "place": true,
-    "score": 6.31
-   },
-   {
-    "zim": "wikivoyage_en_all_nopic_2026-09",
-    "path": "Bangkok",
-    "title": "Bangkok",
     "section": "Get around › By car",
     "anchor": "By_car_2",
     "text": "Bangkok is notorious for its massive traffic jams, and rightly so. In addition, traffic is chaotic and motorcyclists seemingly suicidal. Therefore, most tourists consider driving in Bangkok a nightmare, and it is recommended that you stick to public transport. However, the proliferation of massive shopping malls means that there are now places to park if you must drive into town, albeit at a high cost. Smartphones with GPS and navigation apps with voice directions make it easier to find your way.",
     "place": true,
     "score": 6.28
+   },
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Bangkok",
+    "title": "Bangkok",
+    "section": "Get around › Tuk-tuk taxi",
+    "anchor": "Tuk-tuk_taxi",
+    "text": "What would Bangkok be without the much-loathed, much-loved tuk-tuks? You'll know them when you hear them, and you'll hate them when you smell them — these three-wheeled contraptions blaze around Bangkok leaving a black cloud of smog in their wake. For anything more than a 5-10 min jaunt or just the experience, they really are not worth the price — and, if you let them get away with it, the price will usually be 4 or 5 times what it should be anyway (which, for Thais, is around 30% less than the equivalent metered taxi fare).",
+    "place": true,
+    "score": 6.17
+   },
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Bangkok",
+    "title": "Bangkok",
+    "section": "Get around › Motorbike taxi",
+    "anchor": "Motorbike_taxi",
+    "text": "Imagine your loved ones arranging to ship your dead body home from Bangkok because you took a dangerous risk you were warned not to. Motorcycle accidents are brutally common, and transportation of this sort is inherently hazardous. Be aware of the risk before using motorcycle taxis.",
+    "place": true,
+    "score": 5.99
+   },
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Bangkok",
+    "title": "Bangkok",
+    "section": "Get in › By bus",
+    "anchor": "By_bus",
+    "text": "If you have time to kill, there are two fairly decent air-conditioned food courts at both ends of the main terminal building, plus KFC, Dunkin' Donuts, and lots of 7-Eleven outlets. Air-conditioned buses are available directly from Bangkok Mo Chit to Siem Reap, Cambodia. Transport Co., the state-owned company running the buses, offers daily services to Siem Reap. Departures every day at 08:00 and 09:00 in both directions.",
+    "place": true,
+    "score": 5.71
+   },
+   {
+    "zim": "wikivoyage_en_all_nopic_2026-09",
+    "path": "Bangkok",
+    "title": "Bangkok",
+    "section": "Get around › Saen Saep Express Boat",
+    "anchor": "Saen_Saep_Express_Boat",
+    "text": "The Saen Saep Express Boat. serves the long Saen Saep Canal, one of the remaining canals (khlong) that used to flow through Bangkok. Mostly used by locals to commute to work, the service is cheap and you get to see the \"backside\" of the neighbourhoods, so to speak. Also, It is immune to Bangkok's notorious traffic jams. The total distance is 18 km (11 mi), and the service operates from 05:30-20:30.",
+    "place": true,
+    "score": 5.68
    }
   ]
  },

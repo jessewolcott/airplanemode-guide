@@ -51,17 +51,20 @@ Push a `vX.Y.Z` tag. CI tests, then publishes `ghcr.io/jessewolcott/airplanemode
 
 ## Known weak spots (ask)
 
-- Retrieval takes at most 3 articles: named places first, then full-text order. A question
-  about a thing with its own article ("Kansai airport" → *Kansai International Airport*) may
-  not get that article when two places are named. Sorting hits by title overlap was tried
-  and pulled *Lisbon Airport*'s food section above *Lisbon › Eat*, so it was dropped.
-- The old 1.5B model (Qwen2.5; the box runs Gemma 4 E2B since platform decision 0018) sometimes
-  answers from a neighbouring passage: for "Kansai airport to Osaka
-  city centre" it can describe Itami airport's monorail. The grounding guard can't catch that
-  (the words are in the passages). Use that question when working on ranking.
-- Gemma 4 E2B (platform decision 0020): an honest "the guide doesn't cover this" is now status
-  `not_covered`, not a rejection. Still wrong 9/45 + 3/21 in `evals/answer_eval.py`: when the
-  passages lack the answer (Kansai, Schiphol, Narita), Gemma answers from a passage about another
-  airport or route. That's retrieval; prompt wording didn't fix it (llm/ask-pipeline.md).
+- Retrieval takes at most 3 articles: an airport the question names ("Kansai airport" →
+  *Kansai International Airport*, `find_airport`) first, then named places (max 2 more via title
+  lookup), then full-text order. Sorting all hits by title overlap was tried and pulled *Lisbon
+  Airport*'s food section above *Lisbon › Eat*, so it was dropped; the airport rule only fires
+  when the question says "<name> airport".
+- Airport questions (fixed in 0.1.3): Gemma used to answer from a passage about another
+  airport or route (Kansai → Itami's monorail, Heathrow → Luton, Schiphol → the Lisse bus, Narita
+  → Narita city) because the named airport's own article was missing or ranked low: its way into
+  town is under "Ground transportation", which no intent matched. Now that section counts for
+  get in / get around when the question names the airport, that article's passages get ×1.8, and
+  passages about another airport ×0.4. An airport the regex can't see ("from the airport" with
+  no name, "Heathrow" alone) gets none of this.
+  `evals/answer_eval.py` now: 44 right + 1 honest of 45, 19 right of 21 (llm/ask-pipeline.md).
+  The grounding guard still can't catch an answer from the wrong passage (the words are in the
+  passages): rerun the eval after ranking changes.
 - Python on Windows reads piped text as cp1252: decode responses as UTF-8 when checking
   answers from Git Bash, or you'll see mojibake that isn't there.
